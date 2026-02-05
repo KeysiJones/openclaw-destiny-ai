@@ -1,0 +1,53 @@
+services:
+  # OpenClaw Gateway Principal
+  openclaw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openclaw-core
+    restart: unless-stopped
+    user: root
+
+    # Modo gateway com permissão para iniciar não configurado
+    command: [ "node", "dist/index.js", "gateway", "--allow-unconfigured" ]
+    stdin_open: true
+    tty: true
+
+    volumes:
+      # Workspace (Cérebro do Robô) - Mapeado para pasta local
+      - ./workspace:/root/.openclaw/workspace
+      # Dados Internos (Auth, Sessões)
+      - openclaw_data:/root/.openclaw
+
+    environment:
+      # Token de segurança (será sobrescrito pelo setup.bat/sh)
+      - OPENCLAW_GATEWAY_TOKEN=openclaw-secure-token
+      - OPENCLAW_GATEWAY_MODE=local
+
+    ports:
+      - "18790:18789"
+
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 512M
+
+  # Serviço Sidecar de Backup Automático
+  backup:
+    image: alpine:latest
+    container_name: openclaw-backup
+    restart: unless-stopped
+    command: sh /usr/local/bin/backup-daemon.sh
+    volumes:
+      - ./:/source:ro
+      - ./backups:/backups
+      - ./backup-daemon.sh:/usr/local/bin/backup-daemon.sh:ro
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+volumes:
+  openclaw_data:
