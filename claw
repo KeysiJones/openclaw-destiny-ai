@@ -1,0 +1,6 @@
+#!/bin/bash
+# Wrapper OpenClaw CLI
+# Redireciona comandos para dentro do container Docker
+# Exemplo: ./claw channels login
+
+docker compose run --rm openclaw node dist/index.js "$@"
