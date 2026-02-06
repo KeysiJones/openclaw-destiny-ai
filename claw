@@ -3,4 +3,37 @@
 # Redireciona comandos para dentro do container Docker
 # Exemplo: ./claw channels login
 
-docker compose run --rm openclaw node dist/index.js "$@"
+if [ "$1" == "dashboard" ]; then
+    if [ -f .env ]; then
+        # Ler variáveis do .env de forma compatível com sh/bash
+        set -a
+        source .env
+        set +a
+        echo ""
+        echo "📊 Dashboard Link (Servidor Principal):"
+        echo "   http://localhost:18790/?token=$OPENCLAW_GATEWAY_TOKEN"
+        echo ""
+        echo "Este link conecta ao container que já está rodando em background."
+        exit 0
+    else
+        echo "❌ Arquivo .env não encontrado. Rode ./setup.sh primeiro."
+        exit 1
+    fi
+fi
+
+# Tentar executar no container já rodando (MUITO mais rápido e estável)
+CONTAINER_ID=$(docker compose ps -q openclaw 2>/dev/null)
+
+if [ -n "$CONTAINER_ID" ] && [ "$(docker inspect -f '{{.State.Running}}' $CONTAINER_ID)" = "true" ]; then
+    # Container rodando: usa exec interactivo
+    if [ -t 1 ]; then
+        TTY_FLAG="-it"
+    else
+        TTY_FLAG="-i"
+    fi
+    docker exec $TTY_FLAG $CONTAINER_ID node dist/index.js "$@"
+else
+    # Container parado: usa run (com env var para evitar UI build)
+    echo "⚠️  OpenClaw não está rodando. Iniciando ambiente temporário..."
+    docker compose run --rm -e OPENCLAW_NO_UI_BUILD=true openclaw node dist/index.js "$@"
+fi

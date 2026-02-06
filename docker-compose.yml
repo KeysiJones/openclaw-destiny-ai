@@ -20,6 +20,8 @@ services:
       - openclaw_data:/root/.openclaw
 
     environment:
+      # Desativar build da UI (Foco total em performance e CLI/WhatsApp)
+      - OPENCLAW_NO_UI_BUILD=true
       # Token de segurança (será sobrescrito pelo setup.bat/sh)
       - OPENCLAW_GATEWAY_TOKEN=openclaw-secure-token
       - OPENCLAW_GATEWAY_MODE=local

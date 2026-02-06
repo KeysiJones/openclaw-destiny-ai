@@ -3,3 +3,7 @@ backups/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Workspace (Memórias do Robô)
+workspace/*
+!workspace/.gitkeep

@@ -33,8 +33,12 @@ Para não precisar digitar comandos longos do Docker, use o script `claw`:
 - **Windows**: `claw [comando]`
 
 Exemplos:
-- `./claw config list` (Vê configurações)
-- `./claw channels status` (Vê status dos canais)
+Exemplos Úteis:
+- `./claw config` (Assistente interativo de configuração)
+- `./claw channels login` (Conectar WhatsApp/Telegram)
+- `./claw channels status` (Ver status das conexões)
+- `./claw pairing approve whatsapp [CODIGO]` (Aprovar pareamento de novo contato)
+- `./claw config list` (Ver todas as configurações)
 
 ## Como Atualizar
 
