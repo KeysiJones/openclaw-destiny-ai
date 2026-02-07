@@ -39,5 +39,5 @@ docker compose up -d openclaw
 
 echo ""
 echo "✅ Atualizado para a última versão!"
-echo "📊 Dashboard: http://localhost:18790"
+echo "📊 Dashboard: http://localhost:18793"
 echo ""

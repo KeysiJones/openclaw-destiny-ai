@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: openclaw-core
+    container_name: openclaw-destiny-ai
     restart: unless-stopped
     user: root
 
@@ -14,20 +14,18 @@ services:
     tty: true
 
     volumes:
-      # Workspace (Cérebro do Robô) - Mapeado para pasta local
-      - ./workspace:/root/.openclaw/workspace
-      # Dados Internos (Auth, Sessões)
-      - openclaw_data:/root/.openclaw
+      # Dados persistentes do host (credentials, sessões, workspace, media, etc.)
+      - ./.openclaw:/root/.openclaw
+
+    env_file:
+      - .env
 
     environment:
-      # Desativar build da UI (Foco total em performance e CLI/WhatsApp)
       - OPENCLAW_NO_UI_BUILD=true
-      # Token de segurança (será sobrescrito pelo setup.bat/sh)
-      - OPENCLAW_GATEWAY_TOKEN=openclaw-secure-token
       - OPENCLAW_GATEWAY_MODE=local
 
     ports:
-      - "18790:18789"
+      - "18793:18789"
 
     deploy:
       resources:
@@ -35,21 +33,17 @@ services:
           memory: 4G
         reservations:
           memory: 512M
-
-  # Serviço Sidecar de Backup Automático
+  # Serviço Sidecar de Backup Automático (diário, retém 7 dias)
   backup:
     image: alpine:latest
     container_name: openclaw-backup
     restart: unless-stopped
     command: sh /usr/local/bin/backup-daemon.sh
     volumes:
-      - ./:/source:ro
+      - ./.openclaw:/data:ro
       - ./backups:/backups
       - ./backup-daemon.sh:/usr/local/bin/backup-daemon.sh:ro
     deploy:
       resources:
         limits:
           memory: 128M
-
-volumes:
-  openclaw_data:

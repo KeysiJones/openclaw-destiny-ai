@@ -50,7 +50,7 @@ docker compose run --rm openclaw node dist/index.js config set gateway.mode loca
 
 echo.
 echo [OK] Setup Completo!
-echo [i] Dashboard: http://localhost:18790
+echo [i] Dashboard: http://localhost:18793
 echo.
 echo Para conectar canais:
 echo docker compose run --rm openclaw node dist/index.js channels login

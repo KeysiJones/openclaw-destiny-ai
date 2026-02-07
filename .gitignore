@@ -4,6 +4,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 
+# Dados sensíveis (credentials, sessões WhatsApp, media, auth)
+.openclaw/
+
 # Workspace (Memórias do Robô)
 workspace/*
 !workspace/.gitkeep

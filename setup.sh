@@ -63,7 +63,7 @@ docker compose run --rm openclaw node dist/index.js config set gateway.mode loca
 
 echo ""
 echo "✅ Setup Completo!"
-echo "📊 Dashboard: http://localhost:18790"
+echo "📊 Dashboard: http://localhost:18793"
 echo ""
 echo "👉 Para conectar canais: ./claw channels login"
 echo ""
