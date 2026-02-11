@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: openclaw-destiny-ai
+    container_name: openclaw-docker
     restart: unless-stopped
     user: root
 
@@ -25,7 +25,7 @@ services:
       - OPENCLAW_GATEWAY_MODE=local
 
     ports:
-      - "18793:18789"
+      - "18789:18789"
 
     deploy:
       resources:
